@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Shubham &amp; Jyoti — Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            emeraldRoyal: '#0b5d4b',
+            emeraldDeep: '#074033',
+            goldAntique: '#b8892f',
+            goldLight: '#e3c47a',
+            roseDusty: '#d8a7a0',
+            ivorySoft: '#fcfaf5',
+            marbleBase: '#f7f4ed'
+          },
+          fontFamily: {
+            serifRoyal: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sansClean: ['"Lato"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --emerald: #0b5d4b;
+      --emerald-dark: #063b2f;
+      --gold: #b8892f;
+      --gold-bright: #dfb866;
+      --rose: #d8a7a0;
+      --ivory: #fcfaf5;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background-color: #f7f4ed;
+      color: #1f2925;
+      font-family: 'Lato', sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Subtle marble grain background generated cleanly */
+    .marble-bg {
+      background-color: #f8f5ee;
+      background-image:
+        radial-gradient(ellipse at 18% 12%, rgba(216, 167, 160, 0.14) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 32%, rgba(184, 137, 47, 0.10) 0%, transparent 48%),
+        radial-gradient(ellipse at 24% 68%, rgba(11, 93, 75, 0.07) 0%, transparent 55%),
+        radial-gradient(ellipse at 78% 88%, rgba(216, 167, 160, 0.15) 0%, transparent 52%);
+    }
+
+    /* GPU-only animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+      50% { transform: translate3d(0, -6px, 0) rotate(1.6deg); }
+    }
+
+    @keyframes swayCorner {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      50% { transform: rotate(2.8deg) scale(1.02); }
+    }
+
+    @keyframes pulseScale {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.07); opacity: 1; }
+    }
+
+    @keyframes slowZoomPhoto {
+      0% { transform: scale(1.02) translate3d(0, 0, 0); }
+      50% { transform: scale(1.12) translate3d(0, -1.5%, 0); }
+      100% { transform: scale(1.02) translate3d(0, 0, 0); }
+    }
+
+    @keyframes bounceArrow {
+      0%, 100% { transform: translate3d(0, 0, 0); opacity: 0.75; }
+      50% { transform: translate3d(0, 7px, 0); opacity: 1; }
+    }
+
+    @keyframes fingerPull {
+      0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.9; }
+      45% { transform: translate3d(0, 26px, 0) scale(0.94); opacity: 1; }
+      80% { transform: translate3d(0, 26px, 0) scale(0.94); opacity: 0.4; }
+      100% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.9; }
+    }
+
+    @keyframes twinkleStar {
+      0%, 100% { transform: scale(0.65) rotate(0deg); opacity: 0.25; }
+      50% { transform: scale(1.15) rotate(22deg); opacity: 0.95; }
+    }
+
+    @keyframes flameFlicker {
+      0%, 100% { transform: scaleY(1) scaleX(1) rotate(-1deg); opacity: 0.92; }
+      50% { transform: scaleY(1.12) scaleX(0.92) rotate(2deg); opacity: 1; }
+    }
+
+    @keyframes lanternGlow {
+      0%, 100% { transform: scale(1); opacity: 0.55; }
+      50% { transform: scale(1.18); opacity: 0.9; }
+    }
+
+    .anim-paused * {
+      animation-play-state: paused !important;
+    }
+
+    .animate-float-slow {
+      animation: floatSlow 5.2s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .animate-sway {
+      animation: swayCorner 6.5s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .animate-slow-zoom {
+      animation: slowZoomPhoto 18s ease-in-out infinite;
+      will-change: transform;
+    }
+
+    .animate-bounce-arrow {
+      animation: bounceArrow 2s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    .animate-finger {
+      animation: fingerPull 2.1s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    .animate-flame {
+      transform-origin: center bottom;
+      animation: flameFlicker 1.4s ease-in-out infinite;
+      will-change: transform, opacity;
+    }
+
+    /* Typed character soft reveal */
+    .char-reveal {
+      display: inline-block;
+      opacity: 0;
+      transform: translate3d(0, 8px, 0) scale(0.94);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+    .char-reveal.visible {
+      opacity: 1;
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+
+    /* Scroll reveal blocks */
+    .reveal-block {
+      opacity: 0;
+      transform: translate3d(0, 18px, 0);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform, opacity;
+    }
+    .reveal-block.in-view {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    /* 3D Lacquer Box & Lid */
+    .box-stage {
+      perspective: 1100px;
+    }
+    .lacquer-box {
+      transform-style: preserve-3d;
+      transition: transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.1s ease;
+      will-change: transform, opacity;
+    }
+    .jaali-lid {
+      transform-origin: top center;
+      transform-style: preserve-3d;
+      transition: transform 1.2s cubic-bezier(0.34, 1.35, 0.64, 1);
+      will-change: transform;
+    }
+    .box-opened .jaali-lid {
+      transform: rotateX(128deg);
+    }
+    .box-light-rays {
+      opacity: 0;
+      transform: scale(0.75);
+      transition: opacity 0.9s ease 0.25s, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s;
+      will-change: transform, opacity;
+    }
+    .box-opened .box-light-rays {
+      opacity: 1;
+      transform: scale(1.35);
+    }
+    .opening-overlay.zoom-away {
+      transform: scale(1.22);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    /* Mughal Arch Frame */
+    .mughal-arch {
+      border-radius: 9999px 9999px 18px 18px;
+    }
+
+    /* 3D Carousel Cards */
+    .carousel-3d-stage {
+      perspective: 1000px;
+      touch-action: pan-y;
+    }
+    .carousel-card-item {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.52s ease;
+      will-change: transform, opacity;
+    }
+
+    /* Map self-tracing path */
+    .route-path {
+      stroke-dasharray: 420;
+      stroke-dashoffset: 420;
+      transition: stroke-dashoffset 2.4s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+    .in-view .route-path {
+      stroke-dashoffset: 0;
+    }
+
+    /* Scrollbar hide */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body class="marble-bg selection:bg-emeraldRoyal selection:text-ivorySoft">
+
+  <!-- Background Audio Element (bound to attached mp3 file.mp3 with automatic Web Audio fallback) -->
+  <audio id="bgAudio" loop preload="auto">
+    <source src="mp3 file.mp3" type="audio/mpeg" />
+    <source src="mp3%20file.mp3" type="audio/mpeg" />
+  </audio>
+
+  <!-- Floating Music, Song & Optional Media Customizer Controls -->
+  <div id="floatingControls" class="fixed bottom-4 right-4 z-40 flex items-center gap-2 opacity-0 pointer-events-none transition-opacity duration-700">
+    <button id="openMediaDrawerBtn" aria-label="Customize or replace media" title="Customize / Replace Media"
+            class="w-9 h-9 rounded-full bg-ivorySoft/90 backdrop-blur-md border border-goldAntique/40 shadow-md text-emeraldRoyal flex items-center justify-center active:scale-90 transition-transform">
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="3" width="18" height="18" rx="3"/>
+        <circle cx="8.5" cy="8.5" r="1.5"/>
+        <path d="M21 15l-5-5L5 21"/>
+      </svg>
+    </button>
+    <a href="https://youtu.be/udra3Mfw2oo" target="_blank" rel="noopener noreferrer"
+       class="px-3 py-2 rounded-full bg-ivorySoft/90 backdrop-blur-md border border-goldAntique/40 shadow-md text-[11px] font-semibold tracking-wider uppercase text-emeraldRoyal flex items-center gap-1.5 active:scale-95 transition-transform">
+      <span class="w-2 h-2 rounded-full bg-goldAntique animate-ping"></span>
+      Our Song
+    </a>
+    <button id="musicToggleBtn" aria-label="Toggle wedding music"
+            class="w-10 h-10 rounded-full bg-emeraldRoyal text-goldLight border border-goldAntique/60 shadow-lg flex items-center justify-center active:scale-90 transition-transform">
+      <svg id="iconSoundOn" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M11 5L6 9H2v6h4l5 4V5z" fill="currentColor" fill-opacity="0.2"/>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" stroke-linecap="round"/>
+      </svg>
+      <svg id="iconSoundOff" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M11 5L6 9H2v6h4l5 4V5z"/>
+        <line x1="23" y1="9" x2="17" y2="15" stroke-linecap="round"/>
+        <line x1="17" y1="9" x2="23" y2="15" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Optional Discreet Customize / Replace Media Drawer (for offline local downloads) -->
+  <div id="mediaDrawerModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-emeraldDeep/60 backdrop-blur-xs p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-ivorySoft border-2 border-goldAntique p-5 shadow-2xl text-left">
+      <div class="flex items-center justify-between pb-3 border-b border-goldAntique/30">
+        <div>
+          <h3 class="font-serifRoyal text-xl font-bold text-emeraldRoyal">Customize Media</h3>
+          <p class="text-[11px] text-[#5c6864]">Optional local photo or MP3 swap when saved offline</p>
+        </div>
+        <button id="closeMediaDrawerBtn" class="w-8 h-8 rounded-full bg-emeraldRoyal/10 text-emeraldRoyal flex items-center justify-center font-bold">✕</button>
+      </div>
+      <div class="mt-3 space-y-2.5 text-xs">
+        <label class="block">
+          <span class="font-semibold text-emeraldDeep">Photo 1 (Hero &amp; Story 1)</span>
+          <input type="file" accept="image/*" data-photo-slot="0" class="media-photo-input mt-1 block w-full text-[11px] file:mr-2 file:py-1 file:px-3 file:rounded-full file:border-0 file:bg-emeraldRoyal file:text-ivorySoft" />
+        </label>
+        <label class="block">
+          <span class="font-semibold text-emeraldDeep">Photo 2 (Story 2)</span>
+          <input type="file" accept="image/*" data-photo-slot="1" class="media-photo-input mt-1 block w-full text-[11px] file:mr-2 file:py-1 file:px-3 file:rounded-full file:border-0 file:bg-emeraldRoyal file:text-ivorySoft" />
+        </label>
+        <label class="block">
+          <span class="font-semibold text-emeraldDeep">Photo 3 (Story 3)</span>
+          <input type="file" accept="image/*" data-photo-slot="2" class="media-photo-input mt-1 block w-full text-[11px] file:mr-2 file:py-1 file:px-3 file:rounded-full file:border-0 file:bg-emeraldRoyal file:text-ivorySoft" />
+        </label>
+        <label class="block">
+          <span class="font-semibold text-emeraldDeep">Photo 4 (Story 4)</span>
+          <input type="file" accept="image/*" data-photo-slot="3" class="media-photo-input mt-1 block w-full text-[11px] file:mr-2 file:py-1 file:px-3 file:rounded-full file:border-0 file:bg-emeraldRoyal file:text-ivorySoft" />
+        </label>
+        <label class="block pt-1">
+          <span class="font-semibold text-emeraldDeep">Background Music (.mp3)</span>
+          <input id="mediaAudioInput" type="file" accept="audio/*" class="mt-1 block w-full text-[11px] file:mr-2 file:py-1 file:px-3 file:rounded-full file:border-0 file:bg-goldAntique file:text-ivorySoft" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Falling Petals Canvas Overlay -->
+  <canvas id="petalCanvas" class="fixed inset-0 pointer-events-none z-30"></canvas>
+
+  <!-- ===================================================================== -->
+  <!-- 1. OPENING SCREEN: 3D EMERALD LACQUER BOX WITH CARVED IVORY JAALI LID -->
+  <!-- ===================================================================== -->
+  <section id="openingOverlay" class="opening-overlay fixed inset-0 z-50 flex flex-col items-center justify-center marble-bg px-6 transition-all duration-1000 ease-out overflow-hidden">
+    <!-- Background Parallax Blurred Jasmine & Roses -->
+    <img id="openBgFloral1" alt="" class="absolute top-6 left-2 w-44 h-44 object-contain opacity-50 blur-[2px] pointer-events-none transition-transform duration-500" />
+    <img id="openBgFloral2" alt="" class="absolute bottom-8 right-2 w-48 h-48 object-contain opacity-50 blur-[2px] pointer-events-none transition-transform duration-500" />
+
+    <!-- Loader State (Gold Star Pattern Drawing Itself) -->
+    <div id="loaderBox" class="flex flex-col items-center justify-center text-center z-10">
+      <svg class="w-24 h-24 text-goldAntique mb-4" viewBox="0 0 120 120" fill="none">
+        <polygon id="starPoly1" points="60,8 73,47 112,60 73,73 60,112 47,73 8,60 47,47"
+                 stroke="#b8892f" stroke-width="2" fill="rgba(184,137,47,0.08)"
+                 stroke-dasharray="360" stroke-dashoffset="360"
+                 style="transition: stroke-dashoffset 1.3s cubic-bezier(0.22,1,0.36,1);" />
+        <polygon id="starPoly2" points="23,23 60,38 97,23 82,60 97,97 60,82 23,97 38,60"
+                 stroke="#0b5d4b" stroke-width="1.5" fill="none"
+                 stroke-dasharray="360" stroke-dashoffset="360"
+                 style="transition: stroke-dashoffset 1.3s cubic-bezier(0.22,1,0.36,1) 0.15s;" />
+        <circle cx="60" cy="60" r="14" stroke="#b8892f" stroke-width="1.5" fill="#fcfaf5" />
+        <circle cx="60" cy="60" r="4" fill="#0b5d4b" />
+      </svg>
+      <p class="font-serifRoyal italic text-lg text-emeraldRoyal tracking-wide">Preparing your royal invitation…</p>
+    </div>
+
+    <!-- 3D Emerald Lacquer Box Stage (Revealed once loaded) -->
+    <div id="boxStageContainer" class="hidden flex-col items-center justify-center z-10 w-full max-w-xs">
+      <p class="text-[11px] uppercase tracking-[0.28em] text-goldAntique font-semibold mb-5">Shubh Vivah</p>
+
+      <div id="boxStage" class="box-stage relative w-64 h-64 sm:w-72 sm:h-72 cursor-pointer select-none flex items-center justify-center">
+        <!-- Golden Light Rays Pouring Through Lid -->
+        <div class="box-light-rays absolute inset-2 rounded-3xl pointer-events-none"
+             style="background: radial-gradient(circle, rgba(255,244,204,0.98) 0%, rgba(223,184,102,0.65) 45%, rgba(184,137,47,0) 75%);">
+        </div>
+
+        <!-- 3D Lacquer Box Base -->
+        <div id="lacquerBox" class="lacquer-box relative w-full h-full rounded-3xl bg-gradient-to-br from-[#0e735d] via-[#0b5d4b] to-[#053328] p-2.5 shadow-[0_24px_50px_rgba(7,64,51,0.38)] border-2 border-goldAntique">
+          <!-- Inner Velvet Cushion Glow -->
+          <div class="w-full h-full rounded-2xl bg-gradient-to-b from-[#fff9eb] via-[#f5e3b5] to-[#e0be72] flex flex-col items-center justify-center p-4 shadow-inner border border-goldAntique/50">
+            <span class="font-serifRoyal italic text-emeraldDeep text-xl">Shubham &amp; Jyoti</span>
+            <span class="text-[10px] uppercase tracking-[0.25em] text-goldAntique mt-1">11 · 12 · 2026</span>
+          </div>
+
+          <!-- Carved Ivory Jaali Lid -->
+          <div id="jaaliLid" class="jaali-lid absolute inset-0 rounded-3xl bg-gradient-to-br from-[#fdfbf6] via-[#f6efe0] to-[#eae0cb] border-2 border-goldAntique shadow-xl flex items-center justify-center p-3">
+            <!-- Intricate Jaali Lattice SVG Pattern -->
+            <svg class="w-full h-full" viewBox="0 0 240 240" fill="none">
+              <rect x="6" y="6" width="228" height="228" rx="20" stroke="#b8892f" stroke-width="2" />
+              <rect x="14" y="14" width="212" height="212" rx="15" stroke="#0b5d4b" stroke-width="1" stroke-dasharray="4 3" />
+              <!-- Carved Jaali Geometry -->
+              <g stroke="#b8892f" stroke-width="1.2" opacity="0.65">
+                <path d="M120 18 L222 120 L120 222 L18 120 Z" />
+                <path d="M48 48 L192 48 L192 192 L48 192 Z" />
+                <circle cx="120" cy="120" r="78" />
+                <circle cx="120" cy="120" r="56" stroke="#0b5d4b" stroke-dasharray="3 3" />
+                <!-- Corner Lotus Filigree -->
+                <circle cx="38" cy="38" r="14" fill="#0b5d4b" fill-opacity="0.12" />
+                <circle cx="202" cy="38" r="14" fill="#0b5d4b" fill-opacity="0.12" />
+                <circle cx="38" cy="202" r="14" fill="#0b5d4b" fill-opacity="0.12" />
+                <circle cx="202" cy="202" r="14" fill="#0b5d4b" fill-opacity="0.12" />
+              </g>
+              <!-- Center Emerald & Gold Medallion -->
+              <circle cx="120" cy="120" r="42" fill="#0b5d4b" stroke="#b8892f" stroke-width="2.5" />
+              <circle cx="120" cy="120" r="36" stroke="#e3c47a" stroke-width="1" stroke-dasharray="2 2" />
+            </svg>
+            <!-- Gold Ganesh Ji Emblem on Lid -->
+            <img id="lidGaneshImg" alt="Shree Ganesh Ji" class="absolute w-14 h-14 object-contain drop-shadow" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Tap Prompt -->
+      <button id="tapBoxBtn" class="mt-7 px-6 py-2.5 rounded-full bg-ivorySoft/90 border border-goldAntique/60 shadow-md text-emeraldRoyal font-serifRoyal italic text-lg tracking-wide flex items-center gap-2 animate-pulse">
+        <span>Tap the box to open</span>
+      </button>
+    </div>
+
+    <!-- Foreground Parallax Blurred Flowers -->
+    <img id="openFgFloral1" alt="" class="absolute -bottom-8 -left-6 w-48 h-48 object-contain opacity-80 blur-[1.5px] pointer-events-none transition-transform duration-500" />
+    <img id="openFgFloral2" alt="" class="absolute -top-8 -right-6 w-44 h-44 object-contain opacity-75 blur-[1.5px] pointer-events-none transition-transform duration-500" />
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- CONTINUOUS ROYAL INVITATION PAGE                                      -->
+  <!-- ===================================================================== -->
+  <main id="mainInvite" class="relative z-10 w-full max-w-md mx-auto overflow-hidden">
+
+    <!-- 2. FIRST PAGE / HERO (Exactly 100dvh, centered, never cut) -->
+    <section id="heroSection" class="relative w-full h-[100dvh] min-h-[580px] flex flex-col items-center justify-between py-6 px-5 text-center overflow-hidden">
+      <!-- Thin Gold Mughal-Arch Frame with Soft Blurred Slowly Zooming Photo #1 -->
+      <div class="absolute inset-x-5 top-4 bottom-4 mughal-arch border border-goldAntique/75 shadow-[0_12px_40px_rgba(11,93,75,0.10)] overflow-hidden pointer-events-none bg-ivorySoft">
+        <img id="heroBgPhoto" src="1.jpeg" alt="Shubham and Jyoti"
+             class="w-full h-full object-cover object-center opacity-35 blur-[2px] animate-slow-zoom" />
+        <div class="absolute inset-0 bg-gradient-to-b from-ivorySoft/78 via-ivorySoft/64 to-ivorySoft/84"></div>
+        <!-- Inner hairline gold arch -->
+        <div class="absolute inset-2 mughal-arch border border-goldAntique/40"></div>
+      </div>
+
+      <!-- Top Spacer + Gold Ganesh Ji Medallion inside Eight-Point Star -->
+      <div class="relative z-10 pt-3 flex flex-col items-center">
+        <div class="relative w-20 h-20 flex items-center justify-center">
+          <svg class="w-full h-full text-goldAntique animate-float-slow" viewBox="0 0 100 100" fill="none">
+            <polygon points="50,3 62,38 97,50 62,62 50,97 38,62 3,50 38,38" fill="rgba(184,137,47,0.12)" stroke="#b8892f" stroke-width="1.5"/>
+            <polygon points="17,17 50,30 83,17 70,50 83,83 50,70 17,83 30,50" fill="rgba(11,93,75,0.08)" stroke="#0b5d4b" stroke-width="1.2"/>
+            <circle cx="50" cy="50" r="24" fill="#fcfaf5" stroke="#b8892f" stroke-width="1.5"/>
+          </svg>
+          <img id="heroGaneshImg" alt="Lord Ganesha" class="absolute w-10 h-10 object-contain" />
+        </div>
+        <p class="mt-1.5 text-[10px] uppercase tracking-[0.28em] text-goldAntique font-semibold">|| Shree Ganeshay Namah ||</p>
+      </div>
+
+      <!-- Center Couple Names & Lineage -->
+      <div class="relative z-10 flex flex-col items-center justify-center my-auto px-3">
+        <p class="font-serifRoyal italic text-base sm:text-lg text-emeraldRoyal/90 mb-2">
+          Together with their families
+        </p>
+
+        <!-- Groom Name Typed Letter-by-Letter -->
+        <h1 id="groomTyped" class="font-serifRoyal font-semibold text-4xl sm:text-5xl text-emeraldRoyal tracking-wide leading-tight min-h-[1.2em]">
+          Shubham
+        </h1>
+        <p class="text-xs sm:text-sm text-[#495450] mt-1 font-normal">
+          Son of <span class="font-semibold text-emeraldDeep">Rajesh Kumar Singh</span> &amp; <span class="font-semibold text-emeraldDeep">Kanchan Devi</span>
+        </p>
+
+        <!-- Ornamental Ampersand -->
+        <div class="my-2.5 flex items-center gap-3">
+          <span class="h-[1px] w-10 bg-gradient-to-r from-transparent to-goldAntique"></span>
+          <span class="font-serifRoyal italic text-2xl sm:text-3xl text-goldAntique">&amp;</span>
+          <span class="h-[1px] w-10 bg-gradient-to-l from-transparent to-goldAntique"></span>
+        </div>
+
+        <!-- Bride Name Typed Letter-by-Letter -->
+        <h1 id="brideTyped" class="font-serifRoyal font-semibold text-4xl sm:text-5xl text-emeraldRoyal tracking-wide leading-tight min-h-[1.2em]">
+          Jyoti
+        </h1>
+        <p class="text-xs sm:text-sm text-[#495450] mt-1 font-normal">
+          Daughter of <span class="font-semibold text-emeraldDeep">Prakash Kumar</span> &amp; <span class="font-semibold text-emeraldDeep">Aasha Devi</span>
+        </p>
+
+        <p class="mt-4 max-w-[270px] font-serifRoyal italic text-base sm:text-lg text-[#36423e] leading-snug">
+          joyfully invite you to share in their happiness as they unite in sacred matrimony
+        </p>
+      </div>
+
+      <!-- Bottom Animated Scroll-Down Arrow -->
+      <a href="#saveDateSection" aria-label="Scroll down" class="relative z-10 pb-2 flex flex-col items-center text-goldAntique animate-bounce-arrow">
+        <span class="text-[10px] uppercase tracking-[0.24em] text-emeraldRoyal/75 mb-1">Scroll</span>
+        <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+          <path d="M6 9l6 6 6-6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </section>
+
+    <!-- 3. SAVE THE DATE — PULL TO REVEAL SCROLL -->
+    <section id="saveDateSection" class="reveal-block relative py-14 px-5 flex flex-col items-center text-center">
+      <span class="text-[11px] uppercase tracking-[0.26em] text-goldAntique font-semibold">Auspicious Union</span>
+      <h2 class="font-serifRoyal text-3xl sm:text-4xl text-emeraldRoyal font-semibold mt-1">Save the Date</h2>
+      <p id="scrollInstruction" class="text-xs text-[#5b6662] mt-1 mb-5">Pull or tap the emerald tassel to unroll the royal scroll</p>
+
+      <!-- Scroll Container -->
+      <div class="relative w-full max-w-[330px] flex flex-col items-center select-none">
+        <!-- Top Gold Rod -->
+        <div class="w-full h-5 rounded-full bg-gradient-to-r from-[#8f661d] via-[#ebd088] to-[#8f661d] shadow-md flex items-center justify-between px-1 z-20 border border-goldAntique">
+          <span class="w-3.5 h-6 -ml-2 rounded-full bg-gradient-to-b from-[#f3dc99] to-[#9a6e20] border border-goldAntique"></span>
+          <span class="w-3.5 h-6 -mr-2 rounded-full bg-gradient-to-b from-[#f3dc99] to-[#9a6e20] border border-goldAntique"></span>
+        </div>
+
+        <!-- Unrolling Ivory Parchment Body -->
+        <div id="parchmentBody" class="w-[92%] overflow-hidden transition-[max-height] duration-700 ease-out bg-gradient-to-b from-[#fbf7ee] via-[#fffdf8] to-[#f6eedc] border-x-2 border-goldAntique/70 shadow-xl"
+             style="max-height: 22px;">
+          <div class="relative p-5 flex flex-col items-center border-2 border-goldAntique/40 m-2.5 rounded-2xl">
+            <!-- Jasmine Corners inside Scroll -->
+            <img id="scrollCornerTL" alt="" class="absolute top-1 left-1 w-11 h-11 object-contain opacity-85" />
+            <img id="scrollCornerTR" alt="" class="absolute top-1 right-1 w-11 h-11 object-contain opacity-85 scale-x-[-1]" />
+            <img id="scrollCornerBL" alt="" class="absolute bottom-1 left-1 w-11 h-11 object-contain opacity-85 scale-y-[-1]" />
+            <img id="scrollCornerBR" alt="" class="absolute bottom-1 right-1 w-11 h-11 object-contain opacity-85 scale-[-1]" />
+
+            <img id="scrollGaneshImg" alt="Ganesh Ji" class="w-9 h-9 object-contain mb-1.5" />
+            <p class="text-[10px] uppercase tracking-[0.24em] text-goldAntique font-bold">The Wedding Day</p>
+            <h3 class="font-serifRoyal text-3xl text-emeraldRoyal font-bold mt-1">Friday</h3>
+            <p class="font-serifRoyal text-2xl text-goldAntique font-semibold tracking-wide">11 December 2026</p>
+            <div class="w-16 h-[1px] bg-goldAntique/50 my-2.5"></div>
+            <p class="text-xs text-[#3d4945] leading-relaxed max-w-[210px]">
+              Sahebganj Bind Toli, Mohapur,<br/>Bhagalpur, Bihar
+            </p>
+          </div>
+        </div>
+
+        <!-- Bottom Gold Roller + Emerald Tassel Handle -->
+        <div id="scrollHandle" class="relative w-[96%] flex flex-col items-center cursor-grab active:cursor-grabbing z-20 -mt-1">
+          <!-- Rolled Cylinder -->
+          <div class="w-full h-6 rounded-full bg-gradient-to-b from-[#fffdf7] via-[#eadec5] to-[#cbb68c] border border-goldAntique shadow-md flex items-center justify-between">
+            <span class="w-4 h-7 -ml-1.5 rounded-full bg-gradient-to-b from-[#ebd088] to-[#8f661d] border border-goldAntique"></span>
+            <span class="w-4 h-7 -mr-1.5 rounded-full bg-gradient-to-b from-[#ebd088] to-[#8f661d] border border-goldAntique"></span>
+          </div>
+
+          <!-- Hanging Emerald Tassel -->
+          <div class="flex flex-col items-center -mt-0.5">
+            <div class="w-1 h-4 bg-goldAntique"></div>
+            <div class="w-4 h-4 rounded-full bg-gradient-to-br from-goldLight to-goldAntique shadow"></div>
+            <div class="w-6 h-12 rounded-b-xl bg-gradient-to-b from-emeraldRoyal via-[#094a3c] to-emeraldDeep border-x border-b border-goldAntique/70 shadow-lg flex flex-col justify-end pb-1">
+              <div class="w-full h-[2px] bg-goldLight/70 mb-1"></div>
+            </div>
+          </div>
+
+          <!-- Animated Finger Hint -->
+          <div id="fingerHint" class="mt-2 flex flex-col items-center text-emeraldRoyal animate-finger pointer-events-none">
+            <svg class="w-6 h-6 text-goldAntique" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M9 11.24V7.5a2.5 2.5 0 0 1 5 0v3.74c1.21-.81 2-2.18 2-3.74C16 5.01 13.99 3 11.5 3S7 5.01 7 7.5c0 1.56.79 2.93 2 3.74zm9.84 4.63l-4.54-2.26c-.17-.07-.35-.11-.54-.11H13v-6c0-.83-.67-1.5-1.5-1.5S10 6.67 10 7.5v10.74l-3.43-.72c-.37-.08-.76.04-1.03.31-.43.44-.43 1.14 0 1.58l4.01 4.01c.38.37.89.58 1.42.58h6.79c1 0 1.84-.73 1.98-1.72l.63-4.47c.12-.85-.32-1.69-1.09-2.07z"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- One-Line Live Countdown -->
+      <div class="mt-7 w-full max-w-[330px] py-3 px-4 rounded-2xl bg-ivorySoft/90 border border-goldAntique/45 shadow-sm">
+        <p id="liveCountdown" class="font-serifRoyal text-lg sm:text-xl font-semibold text-emeraldRoyal tracking-wide">
+          -- days · -- hrs · -- min · -- sec
+        </p>
+      </div>
+
+      <!-- Add to Calendar Button -->
+      <button id="addCalendarBtn" class="mt-4 px-6 py-2.5 rounded-full bg-emeraldRoyal text-ivorySoft border border-goldAntique/70 shadow-md text-xs uppercase tracking-[0.18em] font-semibold flex items-center gap-2 active:scale-95 transition-transform">
+        <svg class="w-4 h-4 text-goldLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="3" y="4" width="18" height="18" rx="3"/>
+          <line x1="16" y1="2" x2="16" y2="6"/>
+          <line x1="8" y1="2" x2="8" y2="6"/>
+          <line x1="3" y1="10" x2="21" y2="10"/>
+        </svg>
+        Add to Calendar
+      </button>
+    </section>
+
+    <!-- 4. WEDDING FESTIVITIES — SWIPEABLE 3D ARCH-TOPPED MARBLE CARD CAROUSEL -->
+    <section id="festivitiesSection" class="reveal-block relative py-14 px-3 flex flex-col items-center text-center">
+      <span class="text-[11px] uppercase tracking-[0.26em] text-goldAntique font-semibold">Sacred Rituals &amp; Joy</span>
+      <h2 class="font-serifRoyal text-3xl sm:text-4xl text-emeraldRoyal font-semibold mt-1">Wedding Festivities</h2>
+      <p class="text-xs text-[#5b6662] mt-1 mb-6">Swipe left or right to explore each ceremony</p>
+
+      <!-- 3D Carousel Stage -->
+      <div id="eventsCarousel" class="carousel-3d-stage relative w-full h-[430px] flex items-center justify-center overflow-visible">
+        <!-- Cards injected via JS -->
+      </div>
+
+      <!-- Navigation Dots & Arrows -->
+      <div class="mt-5 flex items-center gap-4">
+        <button id="prevEventBtn" aria-label="Previous ceremony" class="w-9 h-9 rounded-full bg-ivorySoft border border-goldAntique/50 text-emeraldRoyal flex items-center justify-center shadow-sm active:scale-90 transition-transform">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div id="eventDots" class="flex items-center gap-2"></div>
+        <button id="nextEventBtn" aria-label="Next ceremony" class="w-9 h-9 rounded-full bg-ivorySoft border border-goldAntique/50 text-emeraldRoyal flex items-center justify-center shadow-sm active:scale-90 transition-transform">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- 5. OUR STORY — SWIPEABLE 3D PHOTO CAROUSEL INSIDE GOLD MUGHAL ARCHES -->
+    <section id="storySection" class="reveal-block relative py-14 px-3 flex flex-col items-center text-center">
+      <span class="text-[11px] uppercase tracking-[0.26em] text-goldAntique font-semibold">Cherished Moments</span>
+      <h2 class="font-serifRoyal text-3xl sm:text-4xl text-emeraldRoyal font-semibold mt-1">Our Story</h2>
+      <p class="text-xs text-[#5b6662] mt-1 mb-6">Two hearts, one timeless journey</p>
+
+      <!-- 3D Photo Carousel Stage -->
+      <div id="storyCarousel" class="carousel-3d-stage relative w-full h-[410px] flex items-center justify-center overflow-visible">
+        <!-- Photo cards injected via JS -->
+      </div>
+
+      <!-- Dots -->
+      <div id="storyDots" class="mt-5 flex items-center justify-center gap-2.5"></div>
+    </section>
+
+    <!-- 6. GRAND RECEPTION — DEEP EMERALD CARD WITH GOLD TEXT, SPARKLES & WHITE ROSES -->
+    <section id="receptionSection" class="reveal-block relative py-12 px-5">
+      <div class="relative rounded-3xl bg-gradient-to-br from-[#0d6955] via-emeraldRoyal to-emeraldDeep text-ivorySoft p-7 sm:p-8 border-2 border-goldAntique shadow-[0_20px_45px_rgba(7,64,51,0.3)] overflow-hidden text-center">
+        <!-- Inner Gold Filigree Frame -->
+        <div class="absolute inset-2.5 rounded-2xl border border-goldLight/40 pointer-events-none"></div>
+
+        <!-- White Roses Blooming in Two Corners -->
+        <img id="receptionRoseTL" alt="" class="absolute -top-4 -left-4 w-28 h-28 object-contain opacity-95 animate-sway pointer-events-none" />
+        <img id="receptionRoseBR" alt="" class="absolute -bottom-4 -right-4 w-28 h-28 object-contain opacity-95 rotate-180 animate-sway pointer-events-none" />
+
+        <!-- Twinkling Sparkles -->
+        <span class="absolute top-7 right-8 w-2.5 h-2.5 bg-goldLight rounded-full" style="animation: twinkleStar 2.4s ease-in-out infinite;"></span>
+        <span class="absolute top-16 left-9 w-2 h-2 bg-ivorySoft rounded-full" style="animation: twinkleStar 3.1s ease-in-out infinite 0.6s;"></span>
+        <span class="absolute bottom-14 left-10 w-2.5 h-2.5 bg-goldLight rounded-full" style="animation: twinkleStar 2.7s ease-in-out infinite 1.1s;"></span>
+        <span class="absolute bottom-9 right-14 w-2 h-2 bg-ivorySoft rounded-full" style="animation: twinkleStar 2.2s ease-in-out infinite 0.4s;"></span>
+
+        <div class="relative z-10 flex flex-col items-center">
+          <span class="text-[10px] uppercase tracking-[0.28em] text-goldLight font-semibold">Evening Celebration</span>
+          <h2 class="font-serifRoyal text-3xl sm:text-4xl text-goldLight font-semibold mt-1">Grand Reception</h2>
+          <div class="w-16 h-[1px] bg-goldLight/50 my-3"></div>
+          <p class="font-serifRoyal italic text-lg text-ivorySoft/95">
+            Join us for an evening of blessings, music &amp; royal feast
+          </p>
+          <div class="mt-4 py-2.5 px-5 rounded-2xl bg-emeraldDeep/65 border border-goldLight/40">
+            <p class="font-serifRoyal text-2xl text-goldLight font-semibold">Sunday, 13 December 2026</p>
+            <p class="text-xs text-ivorySoft/85 mt-0.5 tracking-wide">7:00 PM Onwards</p>
+          </div>
+          <p class="text-xs text-ivorySoft/90 mt-4 leading-relaxed max-w-[240px]">
+            Sahebganj Bind Toli, Mohapur,<br/>Bhagalpur, Bihar
+          </p>
+          <div class="mt-4 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-ivorySoft/10 border border-goldLight/35 text-[11px] text-goldLight">
+            <span class="w-3 h-3 rounded-full bg-[#0b5d4b] border border-goldLight"></span>
+            <span>Dress Code: Royal Emerald &amp; Ivory</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. LOCATION — ILLUSTRATED ARABESQUE LINE-ART MAP CARD -->
+    <section id="locationSection" class="reveal-block relative py-12 px-5 flex flex-col items-center text-center">
+      <span class="text-[11px] uppercase tracking-[0.26em] text-goldAntique font-semibold">Venue &amp; Directions</span>
+      <h2 class="font-serifRoyal text-3xl sm:text-4xl text-emeraldRoyal font-semibold mt-1">Wedding Venue</h2>
+      <p class="text-xs text-[#5b6662] mt-1 mb-5">Tap the map or lantern pin to open Google Maps</p>
+
+      <!-- Arabesque Line-Art Map Card -->
+      <a href="https://www.google.com/maps/search/?api=1&query=Sahebganj+Bind+Toli+Mohapur+Bhagalpur+Bihar"
+         target="_blank" rel="noopener noreferrer"
+         class="relative w-full rounded-3xl bg-ivorySoft border-2 border-goldAntique/70 shadow-lg overflow-hidden block group active:scale-[0.99] transition-transform">
+        <svg class="w-full h-56 block" viewBox="0 0 360 220" fill="none">
+          <!-- Parchment & Subtle River Ganges Contour -->
+          <rect width="360" height="220" fill="#fcfaf5"/>
+          <path d="M-10 42 Q 95 25, 185 48 T 375 36 L 375 0 L -10 0 Z" fill="rgba(11,93,75,0.08)"/>
+          <path d="M-10 42 Q 95 25, 185 48 T 375 36" stroke="#0b5d4b" stroke-width="1" stroke-dasharray="4 4" opacity="0.45"/>
+
+          <!-- Arabesque Decorative Grid & Roads -->
+          <g stroke="#b8892f" stroke-width="1" opacity="0.32">
+            <path d="M25 195 C 45 140, 110 165, 135 120 S 215 95, 255 115" />
+            <path d="M75 215 L 125 65" />
+            <path d="M210 215 L 285 60" />
+            <circle cx="180" cy="110" r="88" stroke-dasharray="3 4"/>
+            <circle cx="180" cy="110" r="62" stroke-dasharray="2 3"/>
+          </g>
+
+          <!-- Corner Arabesque Flourishes -->
+          <path d="M14 34 Q 14 14, 34 14 M346 34 Q 346 14, 326 14 M14 186 Q 14 206, 34 206 M346 186 Q 346 206, 326 206"
+                stroke="#b8892f" stroke-width="1.8" stroke-linecap="round"/>
+
+          <!-- Self-Tracing Route Path -->
+          <path class="route-path"
+                d="M 54 182 C 92 178, 102 136, 144 134 C 182 132, 198 156, 232 134 C 254 120, 258 96, 258 88"
+                stroke="#0b5d4b" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+
+          <!-- Starting Point Dot -->
+          <circle cx="54" cy="182" r="5" fill="#b8892f" stroke="#fcfaf5" stroke-width="2"/>
+          <text x="54" y="199" text-anchor="middle" fill="#495450" font-size="9" font-family="Lato, sans-serif">Bhagalpur</text>
+
+          <!-- Destination Lantern-Shaped Pin -->
+          <g transform="translate(258, 74)">
+            <circle cx="0" cy="10" r="18" fill="rgba(184,137,47,0.18)" style="animation: lanternGlow 2.2s ease-in-out infinite;"/>
+            <!-- Lantern Silhouette -->
+            <path d="M-8 -4 L8 -4 L11 4 L8 16 L-8 16 L-11 4 Z" fill="#0b5d4b" stroke="#b8892f" stroke-width="1.8"/>
+            <path d="M-5 -4 Q 0 -11, 5 -4" stroke="#b8892f" stroke-width="1.8" fill="none"/>
+            <circle cx="0" cy="6" r="3.5" fill="#f5d580"/>
+            <path d="M0 16 L0 23" stroke="#b8892f" stroke-width="2" stroke-linecap="round"/>
+          </g>
+        </svg>
+
+        <!-- Venue Caption Bar -->
+        <div class="px-5 py-3.5 bg-gradient-to-r from-ivorySoft via-[#f7f1e3] to-ivorySoft border-t border-goldAntique/40 text-left flex items-center justify-between gap-2">
+          <div>
+            <p class="font-serifRoyal font-bold text-lg text-emeraldRoyal leading-tight">Sahebganj Bind Toli, Mohapur</p>
+            <p class="text-xs text-[#54605c]">Bhagalpur, Bihar</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-emeraldRoyal/10 text-emeraldRoyal text-[10px] font-bold uppercase tracking-wider shrink-0">
+            Map ↗
+          </span>
+        </div>
+      </a>
+
+      <!-- Action Buttons: Get Directions & Copy Address -->
+      <div class="mt-4 w-full grid grid-cols-2 gap-3">
+        <a href="https://www.google.com/maps/search/?api=1&query=Sahebganj+Bind+Toli+Mohapur+Bhagalpur+Bihar"
+           target="_blank" rel="noopener noreferrer"
+           class="py-3 px-4 rounded-2xl bg-emeraldRoyal text-ivorySoft border border-goldAntique/70 shadow-md text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-transform">
+          <svg class="w-4 h-4 text-goldLight" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="3 11 22 2 13 21 11 13 3 11"/>
+          </svg>
+          Get Directions
+        </a>
+        <button id="copyAddressBtn"
+                class="py-3 px-4 rounded-2xl bg-ivorySoft text-emeraldRoyal border border-goldAntique/70 shadow-sm text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-1.5 active:scale-95 transition-transform">
+          <svg class="w-4 h-4 text-goldAntique" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          Copy Address
+        </button>
+      </div>
+    </section>
+
+    <!-- 8. CLOSING — GANESH JI, BLESSINGS, FAMILY NAMES & SOFTLY GLOWING LANTERNS -->
+    <footer id="closingSection" class="reveal-block relative pt-10 pb-24 px-6 flex flex-col items-center text-center">
+      <!-- Softly Glowing Brass Lanterns Pair -->
+      <div class="flex items-center justify-center gap-12 mb-4">
+        <img id="closingLantern1" alt="" class="w-10 h-20 object-contain animate-float-slow" />
+        <div class="relative w-16 h-16 rounded-full bg-ivorySoft border border-goldAntique/70 shadow-md flex items-center justify-center">
+          <img id="closingGaneshImg" alt="Ganesh Ji" class="w-10 h-10 object-contain" />
+        </div>
+        <img id="closingLantern2" alt="" class="w-10 h-20 object-contain animate-float-slow" style="animation-delay: 1.2s;" />
+      </div>
+
+      <h2 class="font-serifRoyal italic text-3xl sm:text-4xl text-emeraldRoyal font-semibold leading-snug max-w-xs">
+        We can’t wait to celebrate with you
+      </h2>
+
+      <div class="w-20 h-[1px] bg-goldAntique/60 my-4"></div>
+
+      <p class="text-[11px] uppercase tracking-[0.24em] text-goldAntique font-semibold mb-2">With Warmest Regards</p>
+      <p class="font-serifRoyal text-lg text-emeraldDeep font-semibold">
+        Rajesh Kumar Singh &amp; Kanchan Devi
+      </p>
+      <p class="font-serifRoyal italic text-base text-goldAntique my-0.5">&amp;</p>
+      <p class="font-serifRoyal text-lg text-emeraldDeep font-semibold">
+        Prakash Kumar &amp; Aasha Devi
+      </p>
+
+      <p class="mt-6 text-xs text-[#64706c] tracking-wider uppercase">
+        Shubham &amp; Jyoti · 11.12.2026
+      </p>
+    </footer>
+
+  </main>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* --------------------------------------------------------------------
+       * 1. PRE-RENDERED BOTANICALS, GANESH JI, LANTERNS & MUGHAL SCENES
+       *    Rendered once to cached data-URI images for ultra-smooth 60fps
+       * ------------------------------------------------------------------ */
+      const cachedAssets = {};
+
+      function svgToDataUri(svgString) {
+        return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svgString.trim());
+      }
+
+      // Gold Ganesh Ji Emblem SVG
+      const ganeshSvg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none">
+          <defs>
+            <linearGradient id="goldGrad" x1="0" y1="0" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#e7c675"/>
+              <stop offset="50%" stop-color="#b8892f"/>
+              <stop offset="100%" stop-color="#876018"/>
+            </linearGradient>
+          </defs>
+          <!-- Tilak & Crown -->
+          <path d="M38 24 Q50 10 62 24 Z" fill="url(#goldGrad)"/>
+          <circle cx="50" cy="12" r="3" fill="#0b5d4b"/>
+          <path d="M47 28 L53 28 M50 25 L50 32" stroke="#0b5d4b" stroke-width="2" stroke-linecap="round"/>
+          <!-- Ears -->
+          <path d="M34 32 C20 28, 18 50, 32 52" fill="url(#goldGrad)" opacity="0.88"/>
+          <path d="M66 32 C80 28, 82 50, 68 52" fill="url(#goldGrad)" opacity="0.88"/>
+          <!-- Head & Curved Trunk -->
+          <path d="M36 32 C36 22, 64 22, 64 32 C64 42, 56 46, 52 50 C48 54, 46 62, 54 64 C59 65, 62 61, 60 58"
+                stroke="url(#goldGrad)" stroke-width="5.5" stroke-linecap="round" fill="none"/>
+          <!-- Eyes -->
+          <circle cx="43" cy="36" r="2" fill="#0b5d4b"/>
+          <circle cx="57" cy="36" r="2" fill="#0b5d4b"/>
+          <!-- Belly / Dhoti -->
+          <path d="M32 64 C28 78, 72 78, 68 64 C64 56, 36 56, 32 64 Z" fill="url(#goldGrad)"/>
+          <path d="M26 82 Q50 90 74 82" stroke="#0b5d4b" stroke-width="3" stroke-linecap="round"/>
+        </svg>`;
+
+      // Jasmine & White Rose Corner Spray SVG
+      const botanicalSpraySvg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" fill="none">
+          <!-- Emerald Foliage Leaves -->
+          <path d="M12 12 C58 18, 92 48, 118 92 C82 78, 42 54, 12 12 Z" fill="#0b5d4b" opacity="0.86"/>
+          <path d="M10 38 C46 58, 72 95, 84 142 C54 114, 24 82, 10 38 Z" fill="#13755f" opacity="0.82"/>
+          <path d="M38 10 C84 22, 128 38, 168 64 C124 62, 78 44, 38 10 Z" fill="#094a3c" opacity="0.85"/>
+          <!-- White & Dusty Rose Blooms -->
+          <g transform="translate(52,52)">
+            <circle cx="0" cy="0" r="26" fill="#fcfaf5" stroke="#d8a7a0" stroke-width="1.5"/>
+            <circle cx="0" cy="0" r="18" fill="#f6ebe8" stroke="#d8a7a0" stroke-width="1.2"/>
+            <circle cx="0" cy="0" r="10" fill="#edd3ce"/>
+            <circle cx="0" cy="0" r="4" fill="#b8892f"/>
+          </g>
+          <!-- Jasmine Star Blossoms -->
+          <g transform="translate(106,42)">
+            <path d="M0 -15 L4 -4 L15 0 L4 4 L0 15 L-4 4 L-15 0 L-4 -4 Z" fill="#ffffff" stroke="#e3c47a" stroke-width="1"/>
+            <circle cx="0" cy="0" r="2.5" fill="#b8892f"/>
+          </g>
+          <g transform="translate(46,112)">
+            <path d="M0 -14 L4 -4 L14 0 L4 4 L0 14 L-4 4 L-14 0 L-4 -4 Z" fill="#ffffff" stroke="#e3c47a" stroke-width="1"/>
+            <circle cx="0" cy="0" r="2.5" fill="#b8892f"/>
+          </g>
+          <g transform="translate(88,88)">
+            <circle cx="0" cy="0" r="15" fill="#fffdf9" stroke="#d8a7a0" stroke-width="1.2"/>
+            <circle cx="0" cy="0" r="7" fill="#f2dcd8"/>
+            <circle cx="0" cy="0" r="2.5" fill="#b8892f"/>
+          </g>
+        </svg>`;
+
+      // Hanging Brass Lantern SVG
+      const brassLanternSvg = `
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 180" fill="none">
+          <line x1="40" y1="0" x2="40" y2="54" stroke="#b8892f" stroke-width="2"/>
+          <circle cx="40" cy="58" r="5" stroke="#b8892f" stroke-width="2" fill="#fcfaf5"/>
+          <path d="M26 74 Q40 58 54 74 Z" fill="#b8892f"/>
+          <path d="M22 74 L58 74 L63 92 L56 134 L24 134 L17 92 Z" fill="rgba(255,244,200,0.85)" stroke="#b8892f" stroke-width="2.5"/>
+          <line x1="40" y1="74" x2="40" y2="134" stroke="#b8892f" stroke-width="1.5"/>
+          <ellipse cx="40" cy="105" rx="10" ry="15" fill="#f7c85c" opacity="0.85"/>
+          <circle cx="40" cy="107" r="4.5" fill="#fff9db"/>
+          <path d="M24 134 L56 134 L46 146 L34 146 Z" fill="#0b5d4b" stroke="#b8892f" stroke-width="1.5"/>
+          <line x1="40" y1="146" x2="40" y2="164" stroke="#b8892f" stroke-width="2" stroke-linecap="round"/>
+        </svg>`;
+
+      // Pre-rendered Mughal Garden Function Scenes
+      const functionScenes = {
+        haldi: svgToDataUri(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" fill="none">
+            <rect width="300" height="220" fill="#fdf6e2"/>
+            <path d="M20 220 L20 75 Q150 10 280 75 L280 220" stroke="#e5a93c" stroke-width="2" fill="rgba(245,194,66,0.14)"/>
+            <!-- Hanging Marigold Garlands -->
+            <g stroke="#f59e0b" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round">
+              <path d="M45 10 Q45 95 45 150"/>
+              <path d="M85 10 Q85 75 85 120"/>
+              <path d="M215 10 Q215 75 215 120"/>
+              <path d="M255 10 Q255 95 255 150"/>
+            </g>
+            <!-- Marigold Blossoms -->
+            <circle cx="45" cy="155" r="11" fill="#f59e0b"/>
+            <circle cx="255" cy="155" r="11" fill="#f59e0b"/>
+            <circle cx="150" cy="145" r="34" fill="#fbbf24" opacity="0.35"/>
+            <path d="M122 162 Q150 185 178 162 Z" fill="#d97706"/>
+          </svg>`),
+        mehendi: svgToDataUri(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" fill="none">
+            <rect width="300" height="220" fill="#eef6f2"/>
+            <path d="M20 220 L20 75 Q150 10 280 75 L280 220" stroke="#0b5d4b" stroke-width="2" fill="rgba(11,93,75,0.09)"/>
+            <!-- Paisley & Henna Mandala -->
+            <circle cx="150" cy="118" r="52" stroke="#0b5d4b" stroke-width="1.5" stroke-dasharray="4 4" opacity="0.45"/>
+            <circle cx="150" cy="118" r="32" stroke="#b8892f" stroke-width="1.5" opacity="0.5"/>
+            <path d="M150 76 C172 95, 172 135, 150 156 C128 135, 128 95, 150 76 Z" fill="#0b5d4b" opacity="0.22"/>
+            <circle cx="150" cy="118" r="10" fill="#0b5d4b" opacity="0.45"/>
+          </svg>`),
+        wedding: svgToDataUri(`
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 220" fill="none">
+            <rect width="300" height="220" fill="#fcf3ef"/>
+            <!-- Mughal Mandap Pillars & Dome -->
+            <path d="M55 75 Q150 18 245 75 Z" fill="#b8892f" opacity="0.28"/>
+            <rect x="65" y="75" width="8" height="130" fill="#b8892f" opacity="0.4"/>
+            <rect x="227" y="75" width="8" height="130" fill="#b8892f" opacity="0.4"/>
+            <!-- Sacred Fire / Havan Kund -->
+            <polygon points="122,182 178,182 168,164 132,164" fill="#9a3412" opacity="0.6"/>
+            <path d="M150 116 C165 135, 166 155, 150 162 C134 155, 135 135, 150 116 Z" fill="#f97316" opacity="0.65"/>
+            <path d="M150 130 C158 142, 158 154, 150 160 C142 154, 142 142, 150 130 Z" fill="#fde047" opacity="0.8"/>
+          </svg>`)
+      };
+
+      cachedAssets.ganesh = svgToDataUri(ganeshSvg);
+      cachedAssets.spray = svgToDataUri(botanicalSpraySvg);
+      cachedAssets.lantern = svgToDataUri(brassLanternSvg);
+
+      // Assign cached images to DOM targets
+      [
+        'lidGaneshImg', 'heroGaneshImg', 'scrollGaneshImg', 'closingGaneshImg'
+      ].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.src = cachedAssets.ganesh;
+      });
+
+      [
+        'floralTopLeft', 'floralTopRight', 'floralBottomLeft', 'floralBottomRight',
+        'openBgFloral1', 'openBgFloral2', 'openFgFloral1', 'openFgFloral2',
+        'scrollCornerTL', 'scrollCornerTR', 'scrollCornerBL', 'scrollCornerBR',
+        'receptionRoseTL', 'receptionRoseBR'
+      ].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.src = cachedAssets.spray;
+      });
+
+      ['lanternImgLeft', 'lanternImgRight', 'closingLantern1', 'closingLantern2'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.src = cachedAssets.lantern;
+      });
+
+      /* --------------------------------------------------------------------
+       * 2. PRELOADER & 3D LACQUER BOX OPENING SEQUENCE
+       * ------------------------------------------------------------------ */
+      const star1 = document.getElementById('starPoly1');
+      const star2 = document.getElementById('starPoly2');
+      requestAnimationFrame(() => {
+        if (star1) star1.style.strokeDashoffset = '0';
+        if (star2) star2.style.strokeDashoffset = '0';
+      });
+
+      const preloadImage = (src) => new Promise((resolve) => {
+        const img = new Image();
+        img.onload = resolve;
+        img.onerror = resolve;
+        img.src = src;
+      });
+
+      const assetsToPreload = [
+        '1.jpeg', '2.jpeg', '3.jpeg', '4.jpeg',
+        document.fonts ? document.fonts.ready : Promise.resolve()
+      ];
+
+      Promise.all([
+        ...assetsToPreload.map(item => typeof item === 'string' ? preloadImage(item) : item),
+        new Promise(r => setTimeout(r, 1200))
+      ]).then(() => {
+        document.getElementById('loaderBox').classList.add('hidden');
+        const boxStageContainer = document.getElementById('boxStageContainer');
+        boxStageContainer.classList.remove('hidden');
+        boxStageContainer.classList.add('flex');
+      });
+
+      /* --------------------------------------------------------------------
+       * 3. AUDIO MANAGER (mp3 file.mp3 Fade-In + Web Audio Gentle Tanpura Fallback)
+       * ------------------------------------------------------------------ */
+      const bgAudio = document.getElementById('bgAudio');
+      const musicToggleBtn = document.getElementById('musicToggleBtn');
+      const iconSoundOn = document.getElementById('iconSoundOn');
+      const iconSoundOff = document.getElementById('iconSoundOff');
+      let isPlaying = false;
+      let audioCtx = null;
+      let synthGain = null;
+
+      function startFallbackTanpura() {
+        try {
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (!AudioContextClass) return;
+          audioCtx = new AudioContextClass();
+          synthGain = audioCtx.createGain();
+          synthGain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+          synthGain.gain.exponentialRampToValueAtTime(0.045, audioCtx.currentTime + 2.5);
+          synthGain.connect(audioCtx.destination);
+
+          // Soft auspicious Sa-Pa drone (C3 & G3)
+          [130.81, 196.00, 261.63].forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            osc.type = idx === 2 ? 'sine' : 'triangle';
+            osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+            osc.connect(synthGain);
+            osc.start();
+          });
+          isPlaying = true;
+          updateSoundIcons();
+        } catch (e) {
+          // Ignore audio restrictions silently
+        }
+      }
+
+      function fadeInMusic() {
+        bgAudio.volume = 0;
+        const playPromise = bgAudio.play();
+        if (playPromise !== undefined) {
+          playPromise.then(() => {
+            isPlaying = true;
+            updateSoundIcons();
+            let vol = 0;
+            const fadeTimer = setInterval(() => {
+              vol = Math.min(0.45, vol + 0.03);
+              bgAudio.volume = vol;
+              if (vol >= 0.45) clearInterval(fadeTimer);
+            }, 140);
+          }).catch(() => {
+            startFallbackTanpura();
+          });
+        } else {
+          startFallbackTanpura();
+        }
+      }
+
+      function updateSoundIcons() {
+        if (isPlaying) {
+          iconSoundOn.classList.remove('hidden');
+          iconSoundOff.classList.add('hidden');
+        } else {
+          iconSoundOn.classList.add('hidden');
+          iconSoundOff.classList.remove('hidden');
+        }
+      }
+
+      musicToggleBtn.addEventListener('click', () => {
+        if (isPlaying) {
+          bgAudio.pause();
+          if (audioCtx && audioCtx.state === 'running') audioCtx.suspend();
+          isPlaying = false;
+        } else {
+          if (bgAudio.readyState >= 2 && bgAudio.error === null) {
+            bgAudio.play().catch(() => {});
+          } else if (audioCtx) {
+            audioCtx.resume();
+          } else {
+            startFallbackTanpura();
+          }
+          isPlaying = true;
+        }
+        updateSoundIcons();
+      });
+
+      /* --------------------------------------------------------------------
+       * 4. FALLING PETALS & GOLD DUST BURST CANVAS (GPU Smooth)
+       * ------------------------------------------------------------------ */
+      const petalCanvas = document.getElementById('petalCanvas');
+      const pCtx = petalCanvas.getContext('2d');
+      let petals = [];
+      let petalAnimActive = false;
+
+      function resizeCanvas() {
+        petalCanvas.width = window.innerWidth;
+        petalCanvas.height = window.innerHeight;
+      }
+      window.addEventListener('resize', resizeCanvas);
+      resizeCanvas();
+
+      function spawnPetals(count, burstOriginY = null) {
+        const colors = ['#fcfaf5', '#d8a7a0', '#e8c4be', '#dfba69', '#ffffff'];
+        for (let i = 0; i < count; i++) {
+          const isBurst = burstOriginY !== null;
+          petals.push({
+            x: isBurst ? (window.innerWidth * 0.5 + (Math.random() - 0.5) * 140) : Math.random() * window.innerWidth,
+            y: isBurst ? burstOriginY : (-20 - Math.random() * window.innerHeight * 0.6),
+            vx: (Math.random() - 0.5) * (isBurst ? 5.5 : 1.3),
+            vy: isBurst ? (-2.5 - Math.random() * 4.5) : (1.1 + Math.random() * 1.6),
+            gravity: isBurst ? 0.14 : 0.005,
+            size: 4 + Math.random() * 6,
+            rot: Math.random() * Math.PI * 2,
+            vRot: (Math.random() - 0.5) * 0.08,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            alpha: 0.92,
+            isGold: Math.random() > 0.72
+          });
+        }
+        if (!petalAnimActive) {
+          petalAnimActive = true;
+          requestAnimationFrame(renderPetals);
+        }
+      }
+
+      function renderPetals() {
+        pCtx.clearRect(0, 0, petalCanvas.width, petalCanvas.height);
+        for (let i = petals.length - 1; i >= 0; i--) {
+          const p = petals[i];
+          p.vy += p.gravity;
+          p.x += p.vx + Math.sin(p.y * 0.02) * 0.4;
+          p.y += p.vy;
+          p.rot += p.vRot;
+          if (p.y > petalCanvas.height * 0.75) p.alpha -= 0.015;
+
+          if (p.alpha <= 0 || p.y > petalCanvas.height + 30) {
+            petals.splice(i, 1);
+            continue;
+          }
+
+          pCtx.save();
+          pCtx.globalAlpha = Math.max(0, p.alpha);
+          pCtx.translate(p.x, p.y);
+          pCtx.rotate(p.rot);
+          pCtx.fillStyle = p.color;
+          pCtx.beginPath();
+          if (p.isGold) {
+            pCtx.arc(0, 0, p.size * 0.45, 0, Math.PI * 2);
+          } else {
+            pCtx.ellipse(0, 0, p.size, p.size * 0.55, 0, 0, Math.PI * 2);
+          }
+          pCtx.fill();
+          pCtx.restore();
+        }
+
+        if (petals.length > 0) {
+          requestAnimationFrame(renderPetals);
+        } else {
+          petalAnimActive = false;
+        }
+      }
+
+      /* --------------------------------------------------------------------
+       * 5. BOX OPEN INTERACTION & HERO LETTER-BY-LETTER TYPING
+       * ------------------------------------------------------------------ */
+      const boxStage = document.getElementById('boxStage');
+      const tapBoxBtn = document.getElementById('tapBoxBtn');
+      const openingOverlay = document.getElementById('openingOverlay');
+      let boxHasOpened = false;
+
+      function typeLetters(elementId, delayStart) {
+        const el = document.getElementById(elementId);
+        if (!el) return;
+        const text = el.textContent.trim();
+        el.innerHTML = '';
+        [...text].forEach((ch, idx) => {
+          const span = document.createElement('span');
+          span.textContent = ch === ' ' ? '\u00A0' : ch;
+          span.className = 'char-reveal';
+          el.appendChild(span);
+          setTimeout(() => {
+            span.classList.add('visible');
+          }, delayStart + idx * 75);
+        });
+      }
+
+      function openInvitationBox() {
+        if (boxHasOpened) return;
+        boxHasOpened = true;
+
+        boxStage.classList.add('box-opened');
+        tapBoxBtn.style.opacity = '0';
+        fadeInMusic();
+        spawnPetals(48);
+
+        setTimeout(() => {
+          openingOverlay.classList.add('zoom-away');
+          document.getElementById('floatingControls').classList.remove('opacity-0', 'pointer-events-none');
+          document.getElementById('hangingLanterns').classList.remove('opacity-0');
+
+          typeLetters('groomTyped', 250);
+          typeLetters('brideTyped', 950);
+        }, 850);
+
+        setTimeout(() => {
+          openingOverlay.style.display = 'none';
+        }, 1900);
+      }
+
+      boxStage.addEventListener('click', openInvitationBox);
+      tapBoxBtn.addEventListener('click', openInvitationBox);
+
+      /* --------------------------------------------------------------------
+       * 6. SAVE THE DATE — PULL / TAP TASSEL TO UNROLL SCROLL + COUNTDOWN
+       * ------------------------------------------------------------------ */
+      const scrollHandle = document.getElementById('scrollHandle');
+      const parchmentBody = document.getElementById('parchmentBody');
+      const fingerHint = document.getElementById('fingerHint');
+      const scrollInstruction = document.getElementById('scrollInstruction');
+      let isScrollUnrolled = false;
+      let dragStartY = 0;
+
+      function unrollRoyalScroll() {
+        if (isScrollUnrolled) return;
+        isScrollUnrolled = true;
+        parchmentBody.style.maxHeight = '320px';
+        fingerHint.style.display = 'none';
+        scrollInstruction.textContent = 'We look forward to your gracious presence';
+        const rect = scrollHandle.getBoundingClientRect();
+        spawnPetals(36, rect.top);
+      }
+
+      scrollHandle.addEventListener('click', unrollRoyalScroll);
+      scrollHandle.addEventListener('touchstart', (e) => {
+        dragStartY = e.touches[0].clientY;
+      }, { passive: true });
+      scrollHandle.addEventListener('touchmove', (e) => {
+        const deltaY = e.touches[0].clientY - dragStartY;
+        if (deltaY > 18) unrollRoyalScroll();
+      }, { passive: true });
+
+      // Live Countdown to Friday, 11 December 2026
+      const weddingTarget = new Date('2026-12-11T19:00:00+05:30').getTime();
+      const countdownEl = document.getElementById('liveCountdown');
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = Math.max(0, weddingTarget - now);
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const min = Math.floor((diff / (1000 * 60)) % 60);
+        const sec = Math.floor((diff / 1000) % 60);
+        countdownEl.textContent = `${days} days · ${String(hrs).padStart(2, '0')} hrs · ${String(min).padStart(2, '0')} min · ${String(sec).padStart(2, '0')} sec`;
+      }
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // Add to Calendar (.ics download)
+      document.getElementById('addCalendarBtn').addEventListener('click', () => {
+        const icsContent = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Shubham & Jyoti Wedding//EN',
+          'BEGIN:VEVENT',
+          'DTSTART:20261211T133000Z',
+          'DTEND:20261211T183000Z',
+          'SUMMARY:Shubham & Jyoti Wedding',
+          'DESCRIPTION:Wedding Ceremony of Shubham (son of Rajesh Kumar Singh & Kanchan Devi) and Jyoti (daughter of Prakash Kumar & Aasha Devi).',
+          'LOCATION:Sahebganj Bind Toli, Mohapur, Bhagalpur, Bihar',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+
+        const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'Shubham-Jyoti-Wedding.ics';
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        URL.revokeObjectURL(url);
+        showToast('Calendar invite downloaded');
+      });
+
+      /* --------------------------------------------------------------------
+       * 7. SWIPEABLE 3D ARCH-TOPPED MARBLE CARD CAROUSEL (FESTIVITIES)
+       * ------------------------------------------------------------------ */
+      const festivitiesData = [
+        {
+          name: 'Haldi Ceremony',
+          dayDate: 'Wednesday · 09 Dec 2026',
+          time: '10:30 AM Onwards',
+          venue: 'Sahebganj Bind Toli, Mohapur, Bhagalpur',
+          dressCode: 'Marigold Yellow',
+          swatch: '#f59e0b',
+          scene: functionScenes.haldi,
+          iconSvg: `<svg class="w-6 h-6 text-amber-600 animate-float-slow" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.93 4.93l2.12 2.12M16.95 16.95l2.12 2.12M19.07 4.93l-2.12 2.12M7.05 16.95l-2.12 2.12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`
+        },
+        {
+          name: 'Mehendi',
+          dayDate: 'Wednesday · 09 Dec 2026',
+          time: '4:00 PM Onwards',
+          venue: 'Sahebganj Bind Toli, Mohapur, Bhagalpur',
+          dressCode: 'Emerald & Henna Green',
+          swatch: '#0b5d4b',
+          scene: functionScenes.mehendi,
+          iconSvg: `<svg class="w-6 h-6 text-emeraldRoyal animate-float-slow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3C9 7 6 10 6 14a6 6 0 0 0 12 0c0-4-3-7-6-11z" fill="currentColor" fill-opacity="0.18"/><circle cx="12" cy="14" r="2" fill="currentColor"/></svg>`
+        },
+        {
+          name: 'Shubh Vivah (Pheras)',
+          dayDate: 'Friday · 11 Dec 2026',
+          time: '7:00 PM Onwards',
+          venue: 'Sahebganj Bind Toli, Mohapur, Bhagalpur',
+          dressCode: 'Crimson & Antique Gold',
+          swatch: '#9f1239',
+          scene: functionScenes.wedding,
+          iconSvg: `<svg class="w-6 h-6 text-orange-600 animate-flame" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c2.8 3.6 5 6.8 5 10.5a5 5 0 0 1-10 0C7 8.8 9.2 5.6 12 2z"/></svg>`
+        },
+        {
+          name: 'Grand Reception',
+          dayDate: 'Sunday · 13 Dec 2026',
+          time: '7:00 PM Onwards',
+          venue: 'Sahebganj Bind Toli, Mohapur, Bhagalpur',
+          dressCode: 'Western / Royal Formal',
+          swatch: '#1e293b',
+          scene: functionScenes.wedding,
+          iconSvg: `<svg class="w-6 h-6 text-goldAntique animate-float-slow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2l2.4 7.4h7.6l-6.2 4.5 2.4 7.4-6.2-4.5-6.2 4.5 2.4-7.4-6.2-4.5h7.6z" fill="currentColor" fill-opacity="0.2"/></svg>`
+        }
+      ];
+
+      function initLooping3DCarousel({ stageId, dotsId, items, renderCardInner, prevBtnId, nextBtnId }) {
+        const stage = document.getElementById(stageId);
+        const dotsWrap = document.getElementById(dotsId);
+        let activeIdx = 0;
+        const total = items.length;
+        const cardEls = [];
+        const dotEls = [];
+
+        items.forEach((item, idx) => {
+          const card = document.createElement('div');
+          card.className = 'carousel-card-item w-[268px] sm:w-[285px] h-full select-none cursor-pointer';
+          card.innerHTML = renderCardInner(item, idx);
+          card.addEventListener('click', () => {
+            if (idx !== activeIdx) {
+              activeIdx = idx;
+              layoutCards();
+            }
+          });
+          stage.appendChild(card);
+          cardEls.push(card);
+
+          const dot = document.createElement('button');
+          dot.setAttribute('aria-label', `Slide ${idx + 1}`);
+          dot.className = 'h-2 rounded-full transition-all duration-300 bg-goldAntique/40 w-2';
+          dot.addEventListener('click', () => {
+            activeIdx = idx;
+            layoutCards();
+          });
+          dotsWrap.appendChild(dot);
+          dotEls.push(dot);
+        });
+
+        function layoutCards() {
+          cardEls.forEach((card, idx) => {
+            let offset = idx - activeIdx;
+            if (offset > Math.floor(total / 2)) offset -= total;
+            if (offset < -Math.floor(total / 2)) offset += total;
+
+            if (offset === 0) {
+              card.style.transform = 'translate3d(-50%, 0, 0) scale(1)';
+              card.style.opacity = '1';
+              card.style.zIndex = '20';
+              card.style.filter = 'none';
+            } else if (offset === -1 || offset === 1) {
+              const dir = offset;
+              card.style.transform = `translate3d(calc(-50% + ${dir * 66}%), 14px, -90px) scale(0.84) rotateY(${dir * -10}deg)`;
+              card.style.opacity = '0.52';
+              card.style.zIndex = '10';
+              card.style.filter = 'blur(1.5px)';
+            } else {
+              card.style.transform = 'translate3d(-50%, 24px, -160px) scale(0.72)';
+              card.style.opacity = '0';
+              card.style.zIndex = '1';
+            }
+          });
+
+          dotEls.forEach((dot, idx) => {
+            if (idx === activeIdx) {
+              dot.className = 'h-2 rounded-full transition-all duration-300 bg-emeraldRoyal w-6';
+            } else {
+              dot.className = 'h-2 rounded-full transition-all duration-300 bg-goldAntique/40 w-2';
+            }
+          });
+        }
+
+        function step(delta) {
+          activeIdx = (activeIdx + delta + total) % total;
+          layoutCards();
+        }
+
+        if (prevBtnId) document.getElementById(prevBtnId).addEventListener('click', () => step(-1));
+        if (nextBtnId) document.getElementById(nextBtnId).addEventListener('click', () => step(1));
+
+        // Swipe Touch Handling (One card per swipe)
+        let touchStartX = 0;
+        let touchStartY = 0;
+        stage.addEventListener('touchstart', (e) => {
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        }, { passive: true });
+
+        stage.addEventListener('touchend', (e) => {
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy)) {
+            step(dx < 0 ? 1 : -1);
+          }
+        }, { passive: true });
+
+        layoutCards();
+      }
+
+      initLooping3DCarousel({
+        stageId: 'eventsCarousel',
+        dotsId: 'eventDots',
+        prevBtnId: 'prevEventBtn',
+        nextBtnId: 'nextEventBtn',
+        items: festivitiesData,
+        renderCardInner: (ev) => `
+          <div class="w-full h-full mughal-arch bg-gradient-to-b from-ivorySoft via-[#fbf8f1] to-[#f4ede0] border-2 border-emeraldRoyal shadow-[0_16px_36px_rgba(11,93,75,0.16)] overflow-hidden flex flex-col justify-between p-3">
+            <!-- Top Illustrated Mughal Garden Scene -->
+            <div class="relative w-full h-40 mughal-arch overflow-hidden border border-goldAntique/50">
+              <img src="${ev.scene}" alt="${ev.name}" class="w-full h-full object-cover blur-[0.8px] scale-105" />
+              <div class="absolute inset-0 bg-gradient-to-t from-ivorySoft via-transparent to-transparent"></div>
+              <div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-11 h-11 rounded-full bg-ivorySoft/95 border border-goldAntique/60 shadow flex items-center justify-center">
+                ${ev.iconSvg}
+              </div>
+            </div>
+
+            <!-- Event Details -->
+            <div class="px-2 pt-2 pb-1 flex flex-col items-center text-center">
+              <h3 class="font-serifRoyal text-2xl font-bold text-emeraldRoyal leading-tight">${ev.name}</h3>
+              <p class="text-xs font-bold uppercase tracking-wider text-goldAntique mt-1">${ev.dayDate}</p>
+              <p class="text-xs text-[#3b4743] mt-1 font-medium">${ev.time}</p>
+              <p class="text-[11px] text-[#5c6864] mt-1 leading-snug max-w-[210px]">${ev.venue}</p>
+            </div>
+
+            <!-- Dress Code Row with Color Swatch -->
+            <div class="mx-2 mb-1 py-2 px-3 rounded-full bg-emeraldRoyal/8 border border-emeraldRoyal/20 flex items-center justify-center gap-2">
+              <span class="w-3.5 h-3.5 rounded-full border border-goldAntique shadow-xs shrink-0" style="background-color: ${ev.swatch};"></span>
+              <span class="text-[11px] font-semibold text-emeraldDeep truncate">Attire: ${ev.dressCode}</span>
+            </div>
+          </div>
+        `
+      });
+
+      /* --------------------------------------------------------------------
+       * 8. OUR STORY — SWIPEABLE 3D PHOTO CAROUSEL INSIDE GOLD MUGHAL ARCHES
+       * ------------------------------------------------------------------ */
+      const storyPhotos = [
+        {
+          src: '1.jpeg',
+          caption: 'Among the towering pines, where every path led to you'
+        },
+        {
+          src: '2.jpeg',
+          caption: 'Misty mornings in the tea gardens, side by side'
+        },
+        {
+          src: '3.jpeg',
+          caption: 'Hand in hand through every adventure ahead'
+        },
+        {
+          src: '4.jpeg',
+          caption: 'Every horizon looks brighter together'
+        }
+      ];
+
+      initLooping3DCarousel({
+        stageId: 'storyCarousel',
+        dotsId: 'storyDots',
+        items: storyPhotos,
+        renderCardInner: (photo, idx) => `
+          <div class="w-full h-full mughal-arch bg-ivorySoft border-2 border-goldAntique shadow-[0_18px_38px_rgba(11,93,75,0.16)] p-2.5 flex flex-col justify-between">
+            <div class="relative w-full h-[315px] mughal-arch overflow-hidden border border-goldAntique/60 bg-emeraldDeep/10">
+              <img src="${photo.src}" data-story-img="${idx}" alt="Couple memory ${idx + 1}"
+                   class="w-full h-full object-cover object-center" />
+            </div>
+            <p class="font-serifRoyal italic text-base text-emeraldRoyal px-2 py-1.5 leading-snug">
+              “${photo.caption}”
+            </p>
+          </div>
+        `
+      });
+
+      /* --------------------------------------------------------------------
+       * 8B. OPTIONAL CUSTOMIZE / REPLACE MEDIA DRAWER HANDLERS
+       * ------------------------------------------------------------------ */
+      const mediaDrawerModal = document.getElementById('mediaDrawerModal');
+      document.getElementById('openMediaDrawerBtn').addEventListener('click', () => {
+        mediaDrawerModal.classList.remove('hidden');
+        mediaDrawerModal.classList.add('flex');
+      });
+      document.getElementById('closeMediaDrawerBtn').addEventListener('click', () => {
+        mediaDrawerModal.classList.add('hidden');
+        mediaDrawerModal.classList.remove('flex');
+      });
+      mediaDrawerModal.addEventListener('click', (e) => {
+        if (e.target === mediaDrawerModal) {
+          mediaDrawerModal.classList.add('hidden');
+          mediaDrawerModal.classList.remove('flex');
+        }
+      });
+
+      document.querySelectorAll('.media-photo-input').forEach((input) => {
+        input.addEventListener('change', (e) => {
+          const file = e.target.files && e.target.files[0];
+          if (!file) return;
+          const slot = Number(input.getAttribute('data-photo-slot'));
+          const objectUrl = URL.createObjectURL(file);
+          if (slot === 0) {
+            const heroImg = document.getElementById('heroBgPhoto');
+            if (heroImg) heroImg.src = objectUrl;
+          }
+          const storyImg = document.querySelector(`[data-story-img="${slot}"]`);
+          if (storyImg) storyImg.src = objectUrl;
+          showToast(`Photo ${slot + 1} updated`);
+        });
+      });
+
+      document.getElementById('mediaAudioInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const audioUrl = URL.createObjectURL(file);
+        bgAudio.src = audioUrl;
+        bgAudio.load();
+        fadeInMusic();
+        showToast('Custom music loaded');
+      });
+
+      /* --------------------------------------------------------------------
+       * 9. COPY ADDRESS BUTTON & TOAST
+       * ------------------------------------------------------------------ */
+      function showToast(message) {
+        const toast = document.getElementById('toastMsg');
+        toast.textContent = message;
+        toast.classList.remove('opacity-0');
+        toast.classList.add('opacity-100');
+        setTimeout(() => {
+          toast.classList.remove('opacity-100');
+          toast.classList.add('opacity-0');
+        }, 2300);
+      }
+
+      document.getElementById('copyAddressBtn').addEventListener('click', () => {
+        const addressText = 'Sahebganj Bind Toli, Mohapur, Bhagalpur, Bihar';
+        const textarea = document.createElement('textarea');
+        textarea.value = addressText;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        try {
+          document.execCommand('copy');
+          showToast('Venue address copied');
+        } catch (err) {
+          showToast('Sahebganj Bind Toli, Mohapur, Bhagalpur');
+        }
+        document.body.removeChild(textarea);
+      });
+
+      /* --------------------------------------------------------------------
+       * 10. SCROLL PARALLAX FOR CORNER BOTANICALS & SWINGING LANTERNS +
+       *     INTERSECTION OBSERVER TO PAUSE OFF-SCREEN ANIMATIONS
+       * ------------------------------------------------------------------ */
+      const fTL = document.getElementById('floralTopLeft');
+      const fTR = document.getElementById('floralTopRight');
+      const fBL = document.getElementById('floralBottomLeft');
+      const fBR = document.getElementById('floralBottomRight');
+      const lanternL = document.getElementById('lanternLeft');
+      const lanternR = document.getElementById('lanternRight');
+
+      let lastScrollY = window.scrollY;
+      let ticking = false;
+
+      window.addEventListener('scroll', () => {
+        if (!ticking) {
+          requestAnimationFrame(() => {
+            const sy = window.scrollY;
+            const velocity = Math.max(-14, Math.min(14, (sy - lastScrollY) * 0.45));
+            lastScrollY = sy;
+
+            const shift = Math.min(24, sy * 0.025);
+            if (fTL) fTL.style.transform = `translate3d(${-shift * 0.4}px, ${shift * 0.5}px, 0)`;
+            if (fTR) fTR.style.transform = `scaleX(-1) translate3d(${-shift * 0.4}px, ${shift * 0.5}px, 0)`;
+            if (fBL) fBL.style.transform = `translate3d(${-shift * 0.3}px, ${-shift * 0.4}px, 0)`;
+            if (fBR) fBR.style.transform = `scaleX(-1) translate3d(${-shift * 0.3}px, ${-shift * 0.4}px, 0)`;
+
+            if (lanternL) lanternL.style.transform = `rotate(${velocity}deg)`;
+            if (lanternR) lanternR.style.transform = `rotate(${-velocity * 0.85}deg)`;
+
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+
+      // Pause off-screen animations & trigger soft blur-in reveals
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            entry.target.classList.remove('anim-paused');
+          } else {
+            entry.target.classList.add('anim-paused');
+          }
+        });
+      }, { threshold: 0.14 });
+
+      document.querySelectorAll('section, footer').forEach(sec => observer.observe(sec));
+    })();
+  </script>
+</body>
+</html>
